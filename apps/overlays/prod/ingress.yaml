@@ -9,10 +9,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - api.<YOUR_DOMAIN>
+        - quickmunch-api.duckdns.org
       secretName: api-gateway-tls
   rules:
-    - host: api.<YOUR_DOMAIN>
+    - host: quickmunch-api.duckdns.org
       http:
         paths:
           - path: /

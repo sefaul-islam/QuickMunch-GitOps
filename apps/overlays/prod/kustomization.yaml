@@ -25,7 +25,7 @@ configMapGenerator:
       - ORDER_SERVICE_URL=http://order-service:8083
 
       # Keycloak (public issuer + internal cluster endpoints)
-      - KEYCLOAK_ISSUER_URI=https://auth.<YOUR_DOMAIN>/realms/quickmunch
+      - KEYCLOAK_ISSUER_URI=https://quickmunch-auth.duckdns.org/realms/quickmunch
       - KEYCLOAK_JWK_SET_URI=http://keycloak.quickmunch.svc.cluster.local:8080/realms/quickmunch/protocol/openid-connect/certs
       - KEYCLOAK_TOKEN_URI=http://keycloak.quickmunch.svc.cluster.local:8080/realms/quickmunch/protocol/openid-connect/token
       - KEYCLOAK_ADMIN_ENABLED=true

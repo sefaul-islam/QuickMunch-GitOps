@@ -28,9 +28,9 @@ spec:
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL
-              value: jdbc:postgresql://<RDS_ENDPOINT>:5432/keycloakdb?sslmode=require
+              value: jdbc:postgresql://quickmunch-dev-postgres.cf62owi0ylfy.ap-south-1.rds.amazonaws.com:5432/keycloakdb?sslmode=require
             - name: KC_HOSTNAME
-              value: https://auth.<YOUR_DOMAIN>
+              value: https://quickmunch-auth.duckdns.org
             - name: KC_PROXY_HEADERS
               value: xforwarded
             - name: KC_HTTP_ENABLED
