@@ -34,11 +34,11 @@ spec:
                   name: rabbitmq-secret
                   key: RABBITMQ_PASSWORD
           readinessProbe:
-            exec:
-              command: ["rabbitmq-diagnostics", "-q", "ping"]
+            tcpSocket:
+              port: 5672
             initialDelaySeconds: 20
-            periodSeconds: 15
-            timeoutSeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 6
           resources:
             requests:
@@ -46,7 +46,7 @@ spec:
               cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "1000m"
           volumeMounts:
             - name: rabbitmq-data
               mountPath: /var/lib/rabbitmq
