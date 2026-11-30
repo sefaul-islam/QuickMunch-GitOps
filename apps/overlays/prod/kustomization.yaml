@@ -52,7 +52,7 @@ images:
   - name: sefaul/quickmunch-user-service
     newTag: sha-fbfc0ec
   - name: sefaul/quickmunch-restaurant-service
-    newTag: sha-fbfc0ec
+    newTag: sha-9cece43
   - name: sefaul/quickmunch-order-service
     newTag: sha-fbfc0ec
   - name: sefaul/quickmunch-notification-service
