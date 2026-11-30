@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: <DOCKERHUB_USER>/quickmunch-notification-service:init
+          image: sefaul/quickmunch-notification-service:init
           ports:
             - containerPort: 8084
           env:

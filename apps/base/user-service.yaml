@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: <DOCKERHUB_USER>/quickmunch-user-service:init
+          image: sefaul/quickmunch-user-service:init
           ports:
             - containerPort: 8081
           env:

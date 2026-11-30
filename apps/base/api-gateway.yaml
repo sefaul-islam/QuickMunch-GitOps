@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: <DOCKERHUB_USER>/quickmunch-api-gateway:init
+          image: sefaul/quickmunch-api-gateway:init
           ports:
             - containerPort: 8090
           env:

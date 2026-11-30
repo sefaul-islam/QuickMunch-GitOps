@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: restaurant-service
-          image: <DOCKERHUB_USER>/quickmunch-restaurant-service:init
+          image: sefaul/quickmunch-restaurant-service:init
           ports:
             - containerPort: 8082
           env:

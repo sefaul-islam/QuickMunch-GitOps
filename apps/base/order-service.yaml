@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: <DOCKERHUB_USER>/quickmunch-order-service:init
+          image: sefaul/quickmunch-order-service:init
           ports:
             - containerPort: 8083
           env:
