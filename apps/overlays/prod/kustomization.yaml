@@ -47,13 +47,13 @@ configMapGenerator:
       - MAIL_PORT=587
 
 images:
-  - name: <DOCKERHUB_USER>/quickmunch-api-gateway
-    newTag: <IMAGE_TAG>
-  - name: <DOCKERHUB_USER>/quickmunch-user-service
-    newTag: <IMAGE_TAG>
-  - name: <DOCKERHUB_USER>/quickmunch-restaurant-service
-    newTag: <IMAGE_TAG>
-  - name: <DOCKERHUB_USER>/quickmunch-order-service
-    newTag: <IMAGE_TAG>
-  - name: <DOCKERHUB_USER>/quickmunch-notification-service
-    newTag: <IMAGE_TAG>
+  - name: sefaul/quickmunch-api-gateway
+    newTag: sha-fbfc0ec
+  - name: sefaul/quickmunch-user-service
+    newTag: sha-fbfc0ec
+  - name: sefaul/quickmunch-restaurant-service
+    newTag: sha-fbfc0ec
+  - name: sefaul/quickmunch-order-service
+    newTag: sha-fbfc0ec
+  - name: sefaul/quickmunch-notification-service
+    newTag: sha-fbfc0ec
