@@ -10,7 +10,7 @@ configMapGenerator:
     namespace: quickmunch
     literals:
       # Database (AWS RDS)
-      - DB_HOST=<RDS_ENDPOINT>
+      - DB_HOST=quickmunch-dev-postgres.cf62owi0ylfy.ap-south-1.rds.amazonaws.com
       - DB_PORT=5432
 
       # In-cluster Redis & RabbitMQ
@@ -35,11 +35,11 @@ configMapGenerator:
       - KEYCLOAK_RESTAURANT_OWNER_ROLE=RESTAURANT_OWNER
 
       # Gateway CORS (matches CloudFront/custom frontend domain)
-      - CORS_ORIGINS=https://app.<YOUR_DOMAIN>
+      - CORS_ORIGINS=https://df1rrfel6jet6.cloudfront.net
 
       # AWS S3 media bucket (created in quickmunch-infra)
-      - AWS_S3_BUCKET=<MEDIA_S3_BUCKET>
-      - AWS_S3_REGION=<AWS_REGION>
+      - AWS_S3_BUCKET=quickmunch-dev-media-176972295872
+      - AWS_S3_REGION=ap-south-1
 
       # Order & Mail settings
       - ORDER_DELIVERY_FEE=2.99
