@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quickmunch-realm-config
+  namespace: quickmunch
+data:
+  quickmunch-realm.json: |
+    {
+      "realm": "quickmunch",
+      "enabled": true,
+      "registrationAllowed": true,
+      "loginWithEmailAllowed": true,
+      "defaultRole": {
+        "name": "CUSTOMER"
+      },
+      "roles": {
+        "realm": [
+          { "name": "CUSTOMER" },
+          { "name": "RESTAURANT_OWNER" },
+          { "name": "ADMIN" },
+          { "name": "DELIVERY_MAN" }
+        ]
+      },
+      "clients": [
+        {
+          "clientId": "quickmunch-client",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": true,
+          "standardFlowEnabled": true,
+          "directAccessGrantsEnabled": false,
+          "implicitFlowEnabled": false,
+          "attributes": {
+            "pkce.code.challenge.method": "S256"
+          },
+          "redirectUris": ["https://app.<YOUR_DOMAIN>/*"],
+          "webOrigins": ["https://app.<YOUR_DOMAIN>"]
+        },
+        {
+          "clientId": "order-service",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "serviceAccountsEnabled": true,
+          "standardFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "secret": "$(env:KEYCLOAK_ORDER_SERVICE_SECRET)"
+        },
+        {
+          "clientId": "restaurant-service",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "serviceAccountsEnabled": true,
+          "standardFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "secret": "$(env:KEYCLOAK_ADMIN_CLIENT_SECRET)"
+        }
+      ],
+      "users": [
+        {
+          "username": "service-account-restaurant-service",
+          "enabled": true,
+          "serviceAccountClientId": "restaurant-service",
+          "clientRoles": {
+            "realm-management": [
+              "manage-users",
+              "view-users",
+              "query-users",
+              "view-realm"
+            ]
+          }
+        }
+      ]
+    }

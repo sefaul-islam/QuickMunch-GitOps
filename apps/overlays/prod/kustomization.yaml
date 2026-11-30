@@ -1,0 +1,59 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+  - ingress.yaml
+
+configMapGenerator:
+  - name: quickmunch-common-config
+    namespace: quickmunch
+    literals:
+      # Database (AWS RDS)
+      - DB_HOST=<RDS_ENDPOINT>
+      - DB_PORT=5432
+
+      # In-cluster Redis & RabbitMQ
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+
+      # Internal service URLs
+      - USER_SERVICE_URL=http://user-service:8081
+      - RESTAURANT_SERVICE_URL=http://restaurant-service:8082
+      - ORDER_SERVICE_URL=http://order-service:8083
+
+      # Keycloak (public issuer + internal cluster endpoints)
+      - KEYCLOAK_ISSUER_URI=https://auth.<YOUR_DOMAIN>/realms/quickmunch
+      - KEYCLOAK_JWK_SET_URI=http://keycloak.quickmunch.svc.cluster.local:8080/realms/quickmunch/protocol/openid-connect/certs
+      - KEYCLOAK_TOKEN_URI=http://keycloak.quickmunch.svc.cluster.local:8080/realms/quickmunch/protocol/openid-connect/token
+      - KEYCLOAK_ADMIN_ENABLED=true
+      - KEYCLOAK_SERVER_URL=http://keycloak.quickmunch.svc.cluster.local:8080
+      - KEYCLOAK_REALM=quickmunch
+      - KEYCLOAK_ADMIN_CLIENT_ID=restaurant-service
+      - KEYCLOAK_RESTAURANT_OWNER_ROLE=RESTAURANT_OWNER
+
+      # Gateway CORS (matches CloudFront/custom frontend domain)
+      - CORS_ORIGINS=https://app.<YOUR_DOMAIN>
+
+      # AWS S3 media bucket (created in quickmunch-infra)
+      - AWS_S3_BUCKET=<MEDIA_S3_BUCKET>
+      - AWS_S3_REGION=<AWS_REGION>
+
+      # Order & Mail settings
+      - ORDER_DELIVERY_FEE=2.99
+      - MAIL_HOST=smtp.gmail.com   # Or AWS SES SMTP endpoint: email-smtp.<AWS_REGION>.amazonaws.com
+      - MAIL_PORT=587
+
+images:
+  - name: <DOCKERHUB_USER>/quickmunch-api-gateway
+    newTag: <IMAGE_TAG>
+  - name: <DOCKERHUB_USER>/quickmunch-user-service
+    newTag: <IMAGE_TAG>
+  - name: <DOCKERHUB_USER>/quickmunch-restaurant-service
+    newTag: <IMAGE_TAG>
+  - name: <DOCKERHUB_USER>/quickmunch-order-service
+    newTag: <IMAGE_TAG>
+  - name: <DOCKERHUB_USER>/quickmunch-notification-service
+    newTag: <IMAGE_TAG>
