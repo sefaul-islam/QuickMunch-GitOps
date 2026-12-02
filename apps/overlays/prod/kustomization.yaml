@@ -35,7 +35,7 @@ configMapGenerator:
       - KEYCLOAK_RESTAURANT_OWNER_ROLE=RESTAURANT_OWNER
 
       # Gateway CORS (matches CloudFront/custom frontend domain)
-      - CORS_ORIGINS=https://df1rrfel6jet6.cloudfront.net
+      - CORS_ORIGINS=https://d3co5z5e2n8ze0.cloudfront.net
 
       # AWS S3 media bucket (created in quickmunch-infra)
       - AWS_S3_BUCKET=quickmunch-dev-media-176972295872
