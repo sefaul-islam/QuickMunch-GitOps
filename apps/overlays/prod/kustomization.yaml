@@ -48,12 +48,12 @@ configMapGenerator:
 
 images:
   - name: sefaul/quickmunch-api-gateway
-    newTag: sha-fbfc0ec
+    newTag: sha-3d2795c
   - name: sefaul/quickmunch-user-service
-    newTag: sha-fbfc0ec
+    newTag: sha-3d2795c
   - name: sefaul/quickmunch-restaurant-service
-    newTag: sha-9cece43
+    newTag: sha-3d2795c
   - name: sefaul/quickmunch-order-service
-    newTag: sha-fbfc0ec
+    newTag: sha-3d2795c
   - name: sefaul/quickmunch-notification-service
-    newTag: sha-fbfc0ec
+    newTag: sha-3d2795c
