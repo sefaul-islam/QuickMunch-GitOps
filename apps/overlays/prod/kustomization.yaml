@@ -64,14 +64,14 @@ images:
   - name: sefaul/quickmunch-api-gateway
     newTag: sha-3d2795c
   - name: sefaul/quickmunch-user-service
-    newTag: sha-3d2795c
+    newTag: sha-3b196ab
   - name: sefaul/quickmunch-restaurant-service
-    newTag: sha-3d2795c
+    newTag: sha-3b196ab
   - name: sefaul/quickmunch-order-service
-    newTag: sha-3d2795c
+    newTag: sha-3b196ab
   - name: sefaul/quickmunch-payment-service
-    newTag: init
+    newTag: sha-3b196ab
   - name: sefaul/quickmunch-delivery-service
-    newTag: init
+    newTag: sha-3b196ab
   - name: sefaul/quickmunch-notification-service
-    newTag: sha-3d2795c
+    newTag: sha-3b196ab
