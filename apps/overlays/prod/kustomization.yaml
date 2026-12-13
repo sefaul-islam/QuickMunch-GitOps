@@ -9,9 +9,11 @@ configMapGenerator:
   - name: quickmunch-common-config
     namespace: quickmunch
     literals:
-      # Database (AWS RDS)
+      # Database (AWS RDS — tuned HikariCP pools for db.t4g.micro across 5 services + Keycloak)
       - DB_HOST=quickmunch-dev-postgres.cf62owi0ylfy.ap-south-1.rds.amazonaws.com
       - DB_PORT=5432
+      - DB_MAX_POOL_SIZE=5
+      - DB_MIN_IDLE=2
 
       # In-cluster Redis & RabbitMQ
       - REDIS_HOST=redis
@@ -23,6 +25,8 @@ configMapGenerator:
       - USER_SERVICE_URL=http://user-service:8081
       - RESTAURANT_SERVICE_URL=http://restaurant-service:8082
       - ORDER_SERVICE_URL=http://order-service:8083
+      - PAYMENT_SERVICE_URL=http://payment-service:8085
+      - DELIVERY_SERVICE_URL=http://delivery-service:8086
 
       # Keycloak (public issuer + internal cluster endpoints)
       - KEYCLOAK_ISSUER_URI=https://quickmunch-auth.duckdns.org/realms/quickmunch
@@ -33,6 +37,7 @@ configMapGenerator:
       - KEYCLOAK_REALM=quickmunch
       - KEYCLOAK_ADMIN_CLIENT_ID=restaurant-service
       - KEYCLOAK_RESTAURANT_OWNER_ROLE=RESTAURANT_OWNER
+      - KEYCLOAK_DELIVERY_MAN_ROLE=DELIVERY_MAN
 
       # Gateway CORS (matches CloudFront/custom frontend domain)
       - CORS_ORIGINS=https://d3co5z5e2n8ze0.cloudfront.net
@@ -41,8 +46,17 @@ configMapGenerator:
       - AWS_S3_BUCKET=quickmunch-dev-media-176972295872
       - AWS_S3_REGION=ap-south-1
 
-      # Order & Mail settings
-      - ORDER_DELIVERY_FEE=2.99
+      # Order, Payment, Delivery & Mail settings
+      - ORDER_DELIVERY_FEE=60.00
+      - ORDER_CURRENCY=BDT
+      - SSLCOMMERZ_SANDBOX=true
+      - SSLCOMMERZ_CURRENCY=BDT
+      - SSLCOMMERZ_CALLBACK_BASE_URL=https://quickmunch-api.duckdns.org
+      - PAYMENT_FRONTEND_SUCCESS_URL=https://d3co5z5e2n8ze0.cloudfront.net/payment/success
+      - PAYMENT_FRONTEND_FAIL_URL=https://d3co5z5e2n8ze0.cloudfront.net/payment/fail
+      - PAYMENT_FRONTEND_CANCEL_URL=https://d3co5z5e2n8ze0.cloudfront.net/payment/cancel
+      - DELIVERY_REDIS_ENABLED=true
+      - GEOCODING_ENABLED=true
       - MAIL_HOST=smtp.gmail.com   # Or AWS SES SMTP endpoint: email-smtp.<AWS_REGION>.amazonaws.com
       - MAIL_PORT=587
 
@@ -55,5 +69,9 @@ images:
     newTag: sha-3d2795c
   - name: sefaul/quickmunch-order-service
     newTag: sha-3d2795c
+  - name: sefaul/quickmunch-payment-service
+    newTag: init
+  - name: sefaul/quickmunch-delivery-service
+    newTag: init
   - name: sefaul/quickmunch-notification-service
     newTag: sha-3d2795c

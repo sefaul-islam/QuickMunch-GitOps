@@ -50,10 +50,10 @@ spec:
             timeoutSeconds: 5
           resources:
             requests:
-              memory: "256Mi"
+              memory: "224Mi"
               cpu: "100m"
             limits:
-              memory: "512Mi"
+              memory: "448Mi"
               cpu: "1000m"
 ---
 apiVersion: v1

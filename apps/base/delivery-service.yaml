@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delivery-service
+  namespace: quickmunch
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+  selector:
+    matchLabels:
+      app: delivery-service
+  template:
+    metadata:
+      labels:
+        app: delivery-service
+    spec:
+      containers:
+        - name: delivery-service
+          image: sefaul/quickmunch-delivery-service:init
+          ports:
+            - containerPort: 8086
+          env:
+            - name: JAVA_OPTS
+              value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -Djava.security.egd=file:/dev/./urandom"
+            - name: SERVER_PORT
+              value: "8086"
+            - name: DB_NAME
+              value: "quickmunch_deliveries?sslmode=require"
+            - name: KEYCLOAK_ADMIN_CLIENT_ID
+              value: "delivery-service"
+            - name: KEYCLOAK_ADMIN_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KEYCLOAK_DELIVERY_SERVICE_SECRET
+          envFrom:
+            - configMapRef:
+                name: quickmunch-common-config
+            - secretRef:
+                name: postgres-delivery-secret
+            - secretRef:
+                name: delivery-secret
+            - secretRef:
+                name: redis-secret
+            - secretRef:
+                name: rabbitmq-secret
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8086
+            failureThreshold: 36
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8086
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8086
+            periodSeconds: 15
+            timeoutSeconds: 5
+          resources:
+            requests:
+              memory: "224Mi"
+              cpu: "100m"
+            limits:
+              memory: "448Mi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: delivery-service
+  namespace: quickmunch
+spec:
+  selector:
+    app: delivery-service
+  ports:
+    - port: 8086
+      targetPort: 8086

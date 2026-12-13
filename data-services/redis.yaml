@@ -16,7 +16,21 @@ spec:
       containers:
         - name: redis
           image: redis:7-alpine
-          args: ["--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+          command:
+            - sh
+            - -c
+            - exec redis-server --maxmemory 128mb --maxmemory-policy volatile-lru --requirepass "$REDIS_PASSWORD"
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: REDIS_PASSWORD
+            - name: REDISCLI_AUTH
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: REDIS_PASSWORD
           ports:
             - containerPort: 6379
           readinessProbe:
@@ -24,6 +38,11 @@ spec:
               command: ["redis-cli", "ping"]
             initialDelaySeconds: 5
             periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 15
+            periodSeconds: 20
           resources:
             requests:
               memory: "64Mi"
