@@ -56,16 +56,6 @@ data:
           "standardFlowEnabled": false,
           "directAccessGrantsEnabled": false,
           "secret": "$(env:KEYCLOAK_ADMIN_CLIENT_SECRET)"
-        },
-        {
-          "clientId": "delivery-service",
-          "enabled": true,
-          "protocol": "openid-connect",
-          "publicClient": false,
-          "serviceAccountsEnabled": true,
-          "standardFlowEnabled": false,
-          "directAccessGrantsEnabled": false,
-          "secret": "$(env:KEYCLOAK_DELIVERY_SERVICE_SECRET)"
         }
       ],
       "users": [
@@ -81,19 +71,6 @@ data:
           "username": "service-account-restaurant-service",
           "enabled": true,
           "serviceAccountClientId": "restaurant-service",
-          "clientRoles": {
-            "realm-management": [
-              "manage-users",
-              "view-users",
-              "query-users",
-              "view-realm"
-            ]
-          }
-        },
-        {
-          "username": "service-account-delivery-service",
-          "enabled": true,
-          "serviceAccountClientId": "delivery-service",
           "clientRoles": {
             "realm-management": [
               "manage-users",

@@ -6,5 +6,4 @@ resources:
   - restaurant-service.yaml
   - order-service.yaml
   - payment-service.yaml
-  - delivery-service.yaml
   - notification-service.yaml
