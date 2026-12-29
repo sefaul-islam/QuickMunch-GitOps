@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-db-init
+  namespace: quickmunch
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 6
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: db-init
+          image: postgres:17-alpine
+          env:
+            - name: PGHOST
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-user-secret
+                  key: DB_HOST
+            - name: PGPORT
+              value: "5432"
+            - name: PGDATABASE
+              value: postgres
+            - name: PGSSLMODE
+              value: require
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-user-secret
+                  key: DB_USERNAME
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-user-secret
+                  key: DB_PASSWORD
+          command:
+            - sh
+            - -eu
+            - -c
+            - |
+              echo "Waiting for RDS PostgreSQL at ${PGHOST}:${PGPORT}..."
+              until pg_isready -h "${PGHOST}" -p "${PGPORT}" -U "${PGUSER}"; do
+                sleep 3
+              done
+
+              echo "Ensuring application databases exist..."
+              psql -v ON_ERROR_STOP=1 <<'SQL'
+              SELECT format('CREATE DATABASE %I', db)
+              FROM (VALUES
+                ('quickmunch_restaurants'),
+                ('quickmunch_orders'),
+                ('quickmunch_payments'),
+                ('keycloakdb')
+              ) AS required(db)
+              WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = db)
+              \gexec
+              SQL
+
+              echo "All required databases verified."
